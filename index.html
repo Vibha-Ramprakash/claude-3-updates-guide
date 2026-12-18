@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 new Claude features: the setup guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&display=swap');
+  :root { --ink:#1f1712; --cream:#fff8ef; --paper:#fffdf9; --terra:#c8553d; --peach:#f8d3c3; --butter:#ffe39a; --lime:#d7f36b; --line:#eadfd3; --soft:#6d6158; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:500 18px/1.55 'Inter Tight', system-ui, sans-serif; color:var(--ink); background:
+    radial-gradient(900px 600px at 0% 0%, #ffd9c4 0%, transparent 60%),
+    radial-gradient(900px 700px at 100% 18%, #ffe9a8 0%, transparent 60%),
+    radial-gradient(900px 800px at 0% 60%, #ffd3df 0%, transparent 60%), var(--cream); }
+  main { max-width:720px; margin:0 auto; padding:44px 28px 80px; }
+  .kick { display:inline-flex; gap:8px; align-items:center; padding:7px 14px; border-radius:99px; background:var(--ink); color:var(--cream); font:800 14px/1 'Inter Tight'; letter-spacing:.4px; text-transform:uppercase; }
+  h1 { font:900 50px/1.02 'Inter Tight'; letter-spacing:-1.8px; margin:18px 0 12px; }
+  h1 em { font-style:normal; color:var(--terra); }
+  .lede { font-size:19px; color:var(--soft); max-width:600px; }
+  .toc { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:26px 0 8px; }
+  .toc a { display:block; padding:14px 14px 13px; border-radius:18px; background:var(--paper); border:1.5px solid var(--line); text-decoration:none; color:var(--ink); font:800 17px/1.2 'Inter Tight'; }
+  .toc a b { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--ink); color:var(--cream); font:900 15px/1 'Inter Tight'; margin-bottom:8px; }
+  .toc a small { display:block; font:600 13px/1.3 'Inter Tight'; color:var(--soft); margin-top:3px; }
+  section { margin-top:46px; padding:28px 26px 30px; border-radius:28px; background:var(--paper); border:1.5px solid var(--line); box-shadow:0 18px 40px rgba(90,50,20,.08); }
+  .sh { display:flex; align-items:center; gap:14px; }
+  .num { flex:none; width:52px; height:52px; border-radius:50%; background:var(--terra); color:#fff; display:grid; place-items:center; font:900 26px/1 'Inter Tight'; }
+  h2 { font:900 34px/1.05 'Inter Tight'; letter-spacing:-1px; }
+  .plan { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+  .plan span { padding:6px 12px; border-radius:99px; background:#f4ece3; font:700 14px/1 'Inter Tight'; }
+  .plan span.ok { background:var(--lime); }
+  .plan span.warn { background:var(--butter); }
+  p.what { margin-top:12px; color:var(--soft); }
+  ol.steps { list-style:none; margin-top:20px; counter-reset:s; }
+  ol.steps > li { counter-increment:s; position:relative; padding:0 0 22px 52px; }
+  ol.steps > li::before { content:counter(s); position:absolute; left:0; top:-2px; width:36px; height:36px; border-radius:12px; background:var(--ink); color:var(--cream); display:grid; place-items:center; font:900 17px/1 'Inter Tight'; }
+  ol.steps > li::after { content:''; position:absolute; left:17px; top:40px; bottom:6px; width:2px; background:var(--line); }
+  ol.steps > li:last-child::after { display:none; }
+  li strong { font-weight:800; }
+  .shot { margin-top:12px; border-radius:16px; overflow:hidden; border:1.5px solid var(--line); background:#fff; box-shadow:0 10px 24px rgba(60,30,10,.08); }
+  .shot img { display:block; width:100%; }
+  .shot.n { max-width:330px; } .shot.m { max-width:470px; }
+  .cap { font:600 13px/1.4 'Inter Tight'; color:var(--soft); margin-top:7px; }
+  kbd { display:inline-block; padding:2px 9px; border-radius:8px; background:var(--ink); color:var(--cream); font:800 15px/1.5 'Inter Tight'; }
+  .tip { margin-top:16px; padding:14px 16px; border-radius:16px; background:#fff2df; border:1.5px dashed #f1c79a; font-size:16px; }
+  .tip b { color:var(--terra); }
+  .prompt { margin-top:10px; padding:14px 16px; border-radius:16px; background:var(--ink); color:var(--cream); font:600 16px/1.45 'Inter Tight'; }
+  .prompt i { color:var(--peach); font-style:normal; }
+  .keys { display:grid; grid-template-columns:auto 1fr; gap:10px 14px; align-items:center; margin-top:12px; font-size:16px; }
+  footer { margin-top:44px; text-align:center; color:var(--soft); font:600 15px/1.5 'Inter Tight'; }
+  footer b { color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <span class="kick">✦ Setup guide · Dec 2026</span>
+  <h1>3 new Claude features, <em>set up in 5 minutes</em></h1>
+  <p class="lede">Usernames, home screen widgets and dictation that types into almost any app. Here's exactly where to click, with screenshots.</p>
+
+  <nav class="toc">
+    <a href="#usernames"><b>1</b>Usernames<small>your own claude.ai page</small></a>
+    <a href="#widgets"><b>2</b>Widgets<small>Claude on your home screen</small></a>
+    <a href="#dictation"><b>3</b>Dictation<small>works on the free plan</small></a>
+  </nav>
+
+  <!-- 1 · USERNAMES -->
+  <section id="usernames">
+    <div class="sh"><div class="num">1</div><h2>Claude usernames</h2></div>
+    <div class="plan"><span>Max · Ultra</span><span class="warn">Beta</span><span class="warn">Not in the EU / UK yet</span></div>
+    <p class="what">You get your own page at <strong>claude.ai/u/yourname</strong> to show what you've built. People can open your artifacts and make their own copy.</p>
+    <div class="shot"><img src="img/vibha_profile.jpg" alt="Vibha's Claude profile page at claude.ai/u/vibha"></div>
+    <p class="cap">My page: claude.ai/u/vibha</p>
+    <ol class="steps">
+      <li>In Claude, click <strong>your name at the bottom left</strong>.</li>
+      <li>Click <strong>Create Claude profile</strong>.</li>
+      <li>Add your <strong>name</strong>, a <strong>bio</strong> and your <strong>links</strong>.
+        <div class="shot m"><img src="img/profile_form.jpg" alt="The Create Claude profile form: name, username, bio, links"></div></li>
+      <li><strong>Pick your username.</strong> Turn on <strong>Public profile</strong> if you want anyone to see it.</li>
+    </ol>
+    <div class="tip"><b>Grab it early.</b> Usernames are first come, first served, and you can't change or transfer yours later.</div>
+  </section>
+
+  <!-- 2 · WIDGETS -->
+  <section id="widgets">
+    <div class="sh"><div class="num">2</div><h2>Home screen widgets</h2></div>
+    <div class="plan"><span>Pro · Max · Ultra</span><span>iPhone: iOS 26.4+</span><span>Android 12+</span></div>
+    <p class="what">Ask Claude to build a widget, and it lives on your phone's home screen. I made ones for my Instagram numbers, posts today, LinkedIn and a viral reel scanner.</p>
+    <div class="shot"><img src="img/widgets_blog_1.jpg" alt="Claude widgets on a phone home screen"></div>
+    <ol class="steps">
+      <li>In the Claude app, just ask:
+        <div class="prompt">Make me a home screen widget that <i>shows my Instagram followers and today's posts</i>.</div></li>
+      <li>Check it in the chat and ask for changes until you like it.</li>
+      <li><strong>Hold your home screen</strong> → tap <strong>+</strong> (iPhone) or <strong>Widgets</strong> (Android).</li>
+      <li>Search <strong>Claude</strong>, pick your widget and place it.</li>
+    </ol>
+  </section>
+
+  <!-- 3 · DICTATION -->
+  <section id="dictation">
+    <div class="sh"><div class="num">3</div><h2>Claude dictation</h2></div>
+    <div class="plan"><span class="ok">✓ Free plan</span><span>Desktop app</span><span class="warn">Beta</span></div>
+    <p class="what">Hold one key, talk, and Claude types your words, cleaned up, wherever your cursor is: Gmail, Slack, Notion, Docs. It can also rewrite for you.</p>
+    <div class="shot n"><img src="img/free_plan.jpg" alt="Claude Free plan on claude.com/pricing"></div>
+    <p class="cap">It's on the Free plan too (claude.com/pricing)</p>
+    <ol class="steps">
+      <li>Open the <strong>Claude desktop app</strong> → <strong>Settings</strong>.</li>
+      <li>Click <strong>Desktop app</strong> and scroll to <strong>Quick write</strong>.</li>
+      <li>Turn on <strong>Dictate anywhere</strong>.
+        <div class="shot"><img src="img/quickwrite_toggle.jpg" alt="Settings: Quick write, Dictate anywhere toggle"></div></li>
+      <li>Allow <strong>Microphone</strong> and <strong>Accessibility</strong> when your Mac asks.</li>
+      <li>Pick your keys:
+        <div class="keys"><kbd>Right ⌘</kbd><span><strong>Dictate</strong>: hold and talk</span>
+        <kbd>Right ⌘ + Right ⌥</kbd><span><strong>Write for me</strong>: say what you need</span>
+        <kbd>Right ⌥</kbd><span><strong>Write for me</strong>: type what you need</span></div>
+        <div class="shot m"><img src="img/dictate_dialog.jpg" alt="Dictate anywhere: Right Command to dictate"></div></li>
+    </ol>
+    <div class="tip"><b>Try this:</b> select a messy email, hold the keys and say "make this more formal". Claude drafts it, you check it and hit <strong>Replace</strong>. It works in almost any app, but not in terminals or password fields.</div>
+  </section>
+
+  <footer>Made by <b>@vibha.in.progress</b> · features and plans as of 18 Dec 2026</footer>
+</main>
+</body>
+</html>
